@@ -352,8 +352,6 @@ async function createApp() {
             ?.trim() || (hostHeader.startsWith('localhost') ? 'http' : 'https');
         const origin = `${proto}://${hostHeader}`;
         html = html
-          .replaceAll('content="/images/og-evoluir-e-cuidar.png"', `content="${origin}/images/og-evoluir-e-cuidar.png"`)
-          .replaceAll('"image": "/images/og-evoluir-e-cuidar.png"', `"image": "${origin}/images/og-evoluir-e-cuidar.png"`)
           .replaceAll('content="/"', `content="${origin}/"`)
           .replaceAll('href="/"', `href="${origin}/"`);
       }

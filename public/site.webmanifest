@@ -1,0 +1,26 @@
+{
+  "name": "Clínica Evoluir & Cuidar | Clínica Multidisciplinar",
+  "short_name": "Evoluir & Cuidar",
+  "description": "Atendimento multidisciplinar especializado em Fisioterapia, Autismo (TEA), Síndrome de Down, Neurodivergência e Pediatria nos shoppings Metrópole, Bosque Grão-Pará e Boulevard.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1A343E",
+  "icons": [
+    {
+      "src": "/assets/aistudio/1797592165921_e1a0f11a.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/aistudio/1797592158406_ca4df4d5.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

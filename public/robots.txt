@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /images/
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /

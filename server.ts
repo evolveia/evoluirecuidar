@@ -12,6 +12,10 @@ import {
   parseTtsRetryAfterMs,
   sanitizeSpeechText,
 } from './src/utils/speechFormat.ts';
+import {
+  applyOpenGraphMetaToHtml,
+  resolveOriginFromRequest,
+} from './src/utils/openGraphMeta.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -346,36 +350,8 @@ async function createApp() {
     const distIndexHtml = await fs.readFile(path.join(distDir, 'index.html'), 'utf-8');
     app.use(express.static(distDir, { index: false }));
     app.use((req: Request, res: Response) => {
-      const forwardedHost = req.headers['x-forwarded-host'];
-      const hostHeader =
-        (Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost) ||
-        req.headers.host;
-      let html = distIndexHtml;
-      if (hostHeader && !process.env.VITE_SITE_URL?.trim()) {
-        const forwardedProto = req.headers['x-forwarded-proto'];
-        const proto =
-          (Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto)
-            ?.split(',')[0]
-            ?.trim() || (hostHeader.startsWith('localhost') ? 'http' : 'https');
-        const origin = `${proto}://${hostHeader}`;
-        html = html
-          .replace(
-            /(content|href)=["'](?:https?:\/\/[^"']*)?\/images\/og-evoluir-e-cuidar\.png["']/g,
-            `$1="${origin}/images/og-evoluir-e-cuidar.png"`
-          )
-          .replace(
-            /"image":\s*"(?:https?:\/\/[^"]*)?\/images\/og-evoluir-e-cuidar\.png"/g,
-            `"image": "${origin}/images/og-evoluir-e-cuidar.png"`
-          )
-          .replace(
-            /(<meta\s+property="og:url"\s+content=")([^"]+)(")/g,
-            `$1${origin}/$3`
-          )
-          .replace(
-            /(<link\s+rel="canonical"\s+href=")([^"]+)(")/g,
-            `$1${origin}/$3`
-          );
-      }
+      const origin = resolveOriginFromRequest(req.headers, process.env);
+      const html = applyOpenGraphMetaToHtml(distIndexHtml, origin);
       res.type('html').send(html);
     });
   } else {
@@ -383,6 +359,18 @@ async function createApp() {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
+    });
+    const rootIndexPath = path.resolve(__dirname, 'index.html');
+    app.get(['/', '/index.html'], async (req: Request, res: Response, next) => {
+      try {
+        const rawHtml = await fs.readFile(rootIndexPath, 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+        const origin = resolveOriginFromRequest(req.headers, process.env);
+        const html = applyOpenGraphMetaToHtml(transformed, origin);
+        res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
+      } catch (err) {
+        next(err);
+      }
     });
     app.use(vite.middlewares);
   }

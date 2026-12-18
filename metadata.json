@@ -1,6 +1,6 @@
 {
   "name": "Clínica Evoluir \u0026 Cuidar",
-  "description": "Atendimento humanizado e especializado em Neuropediatria, Desenvolvimento Infantil e Clínica Médica em Belém - PA. Agende sua consulta.",
+  "description": "Atendimento multidisciplinar humanizado em Fisioterapia Pediátrica, Autismo (TEA), Síndrome de Down, Neurodivergência e Pediatria nos shoppings Metrópole, Bosque Grão-Pará e Boulevard.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

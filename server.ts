@@ -336,9 +336,28 @@ async function createApp() {
 
   if (IS_PRODUCTION) {
     const distDir = path.resolve(__dirname, 'dist');
+    const distIndexHtml = await fs.readFile(path.join(distDir, 'index.html'), 'utf-8');
     app.use(express.static(distDir, { index: false }));
-    app.use((_req: Request, res: Response) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+    app.use((req: Request, res: Response) => {
+      const forwardedHost = req.headers['x-forwarded-host'];
+      const hostHeader =
+        (Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost) ||
+        req.headers.host;
+      let html = distIndexHtml;
+      if (hostHeader) {
+        const forwardedProto = req.headers['x-forwarded-proto'];
+        const proto =
+          (Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto)
+            ?.split(',')[0]
+            ?.trim() || (hostHeader.startsWith('localhost') ? 'http' : 'https');
+        const origin = `${proto}://${hostHeader}`;
+        html = html
+          .replaceAll('content="/images/og-evoluir-e-cuidar.png"', `content="${origin}/images/og-evoluir-e-cuidar.png"`)
+          .replaceAll('"image": "/images/og-evoluir-e-cuidar.png"', `"image": "${origin}/images/og-evoluir-e-cuidar.png"`)
+          .replaceAll('content="/"', `content="${origin}/"`)
+          .replaceAll('href="/"', `href="${origin}/"`);
+      }
+      res.type('html').send(html);
     });
   } else {
     const { createServer: createViteServer } = await import('vite');

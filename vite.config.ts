@@ -28,7 +28,7 @@ function openGraphMetaPlugin(): Plugin {
     name: 'open-graph-meta',
     transformIndexHtml(html) {
       const origin = resolveSiteOrigin();
-      const ogImagePath = '/assets/aistudio/1797592170611_7dc42db8.png';
+      const ogImagePath = '/images/og-evoluir-e-cuidar.png';
       const ogImageUrl = origin ? `${origin}${ogImagePath}` : ogImagePath;
       const canonicalUrl = origin ? `${origin}/` : '/';
 

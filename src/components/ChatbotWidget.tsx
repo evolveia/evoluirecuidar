@@ -745,7 +745,7 @@ export function ChatbotWidget() {
         {isOpen && (
           <motion.div
             role="dialog"
-            aria-label="Atendimento virtual Clara — Clínica Evoluir & Cuidar"
+            aria-label="Atendimento Clara — Clínica Evoluir & Cuidar"
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
@@ -1275,13 +1275,13 @@ export function ChatbotWidget() {
           tabIndex={suppressTrigger ? -1 : 0}
           aria-label={
             isOpen
-              ? 'Fechar atendimento virtual Clara'
-              : 'Abrir atendimento virtual Clara pelo WhatsApp'
+              ? 'Fechar atendimento Clara'
+              : 'Abrir atendimento Clara pelo WhatsApp'
           }
           title={
             isOpen
-              ? 'Fechar atendimento virtual Clara'
-              : 'Atendimento virtual Clara pelo WhatsApp'
+              ? 'Fechar atendimento Clara'
+              : 'Atendimento Clara pelo WhatsApp'
           }
           className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full text-[#E56C53] bg-[#1A343E] border-2 border-[#E56C53] shadow-lg hover:shadow-xl hover:bg-[#234552] active:scale-[0.96] transition-all duration-200"
         >

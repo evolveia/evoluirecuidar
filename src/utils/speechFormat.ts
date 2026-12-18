@@ -96,7 +96,7 @@ export function formatTtsErrorNotice(
     return {
       code: 'RATE_LIMIT_EXCEEDED',
       userMessage:
-        'Limite diário gratuito da voz neural atingido no momento. O atendimento segue normalmente por texto; para uso contínuo da voz, configure uma chave com faturamento ativo em Settings > Secrets.',
+        'Atendimento por voz temporariamente indisponível no momento. Você pode continuar seu atendimento normalmente por texto.',
       isQuotaOrKeyIssue: true,
     };
   }
@@ -111,7 +111,7 @@ export function formatTtsErrorNotice(
     return {
       code: 'API_KEY_INVALID',
       userMessage:
-        'Chave de API para voz indisponível no momento. Verifique a chave em Settings > Secrets; o atendimento segue normalmente por texto.',
+        'Atendimento por voz temporariamente indisponível no momento. Você pode continuar seu atendimento normalmente por texto.',
       isQuotaOrKeyIssue: true,
     };
   }
@@ -119,7 +119,7 @@ export function formatTtsErrorNotice(
   return {
     code: 'TTS_UNAVAILABLE',
     userMessage:
-      'Não foi possível gerar o áudio natural da atendente no momento. O atendimento segue normalmente por texto.',
+      'Não foi possível reproduzir o áudio da atendente no momento. O atendimento segue normalmente por texto.',
     isQuotaOrKeyIssue: false,
   };
 }

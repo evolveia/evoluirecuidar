@@ -1,9 +1,9 @@
-import heroPhysioImg from '../assets/images/hero_fisioterapia_infantil_1797595792489.jpg';
-import teaNeuroImg from '../assets/images/servico_tea_neurodivergencia_1797595793223.jpg';
-import pediatriaFamiliaImg from '../assets/images/servico_pediatria_familia_1797595792407.jpg';
-import profPediatriaImg from '../assets/images/equipe_dra_pediatria_1797595793721.jpg';
-import profFisioImg from '../assets/images/equipe_dr_fisioterapia_1797595794773.jpg';
-import profNeuroImg from '../assets/images/equipe_dra_neurodivergencia_1797595795355.jpg';
+import heroPhysioImg from '../assets/images/hero-fisioterapia-infantil.jpg';
+import teaNeuroImg from '../assets/images/servico-tea-neurodivergencia.jpg';
+import pediatriaFamiliaImg from '../assets/images/servico-pediatria-familia.jpg';
+import profPediatriaImg from '../assets/images/equipe-dra-beatriz-silva.jpg';
+import profFisioImg from '../assets/images/equipe-dr-andre-almeida.jpg';
+import profNeuroImg from '../assets/images/equipe-dra-camila-azevedo.jpg';
 
 export const CLINIC_INFO = {
   brandName: 'Clínica Evoluir & Cuidar',
@@ -27,10 +27,10 @@ export const CLINIC_INFO = {
   youtubeChannel: 'Clínica Evoluir & Cuidar',
   youtubeUrl: 'https://www.youtube.com/results?search_query=Cl%C3%ADnica+Evoluir+e+Cuidar',
   citiesSummary: 'Shoppings Metrópole, Bosque Grão-Pará e Boulevard',
-  logoSrc: '/assets/aistudio/1797592520050_ba1ecf8f.png',
-  emblemSrc: '/assets/aistudio/1797592158406_ca4df4d5.png',
-  faviconSrc: '/assets/aistudio/1797592165921_e1a0f11a.png',
-  ogImageSrc: '/assets/aistudio/1797592170611_7dc42db8.png',
+  logoSrc: '/images/logo-evoluir-e-cuidar.png',
+  emblemSrc: '/icon-512.png',
+  faviconSrc: '/images/favicon-evoluir-e-cuidar.png',
+  ogImageSrc: '/images/og-evoluir-e-cuidar.png',
   physioSceneSrc: heroPhysioImg,
   teaSceneSrc: teaNeuroImg,
   pediatricsSceneSrc: pediatriaFamiliaImg,

@@ -8,7 +8,7 @@
   "theme_color": "#1A343E",
   "icons": [
     {
-      "src": "/assets/aistudio/1797592165921_e1a0f11a.png",
+      "src": "/images/favicon-evoluir-e-cuidar.png",
       "sizes": "64x64",
       "type": "image/png"
     },
@@ -18,7 +18,7 @@
       "type": "image/png"
     },
     {
-      "src": "/assets/aistudio/1797592158406_ca4df4d5.png",
+      "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     }

@@ -29,9 +29,13 @@ export function Footer() {
       typeof window !== 'undefined'
         ? `${window.location.origin}${window.location.pathname}`
         : '';
-    return `https://wa.me/?text=${encodeURIComponent(
-      `${CLINIC_INFO.brandTitle} — ${CLINIC_INFO.valueProposition}: ${pageUrl}`
-    )}`;
+    const shareMessage = [
+      `*${CLINIC_INFO.brandTitle}*`,
+      CLINIC_INFO.siteDescription,
+      `Unidades: ${CLINIC_INFO.citiesSummary}.`,
+      `Conheça e agende pelo site: ${pageUrl}`,
+    ].join('\n');
+    return `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
   }, []);
 
   return (

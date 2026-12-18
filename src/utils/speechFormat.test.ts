@@ -42,16 +42,16 @@ test('isRateLimitTtsError and parseTtsRetryAfterMs detect 429 limits and parse r
   assert.equal(parseTtsRetryAfterMs('No retry hint', 12_000), 12_000);
 });
 
-test('formatTtsErrorNotice surfaces clear quota and key guidance without masking errors', () => {
+test('formatTtsErrorNotice classifies rate-limit, key, and general errors with natural clinic copy', () => {
   const quotaNotice = formatTtsErrorNotice(429, 'Rate limit exceeded');
   assert.equal(quotaNotice.code, 'RATE_LIMIT_EXCEEDED');
   assert.equal(quotaNotice.isQuotaOrKeyIssue, true);
-  assert.match(quotaNotice.userMessage, /Settings > Secrets/);
+  assert.match(quotaNotice.userMessage, /normalmente por texto/);
 
   const keyNotice = formatTtsErrorNotice(403, 'PERMISSION_DENIED');
   assert.equal(keyNotice.code, 'API_KEY_INVALID');
   assert.equal(keyNotice.isQuotaOrKeyIssue, true);
-  assert.match(keyNotice.userMessage, /Settings > Secrets/);
+  assert.match(keyNotice.userMessage, /normalmente por texto/);
 
   const genericNotice = formatTtsErrorNotice(502, 'Upstream timeout');
   assert.equal(genericNotice.code, 'TTS_UNAVAILABLE');

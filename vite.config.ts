@@ -28,8 +28,8 @@ function openGraphMetaPlugin(): Plugin {
     name: 'open-graph-meta',
     transformIndexHtml(html) {
       const origin = resolveSiteOrigin();
-      const ogImageUrl =
-        'https://raw.githubusercontent.com/evolveia/evoluirecuidar/refs/heads/main/public/images/og-evoluir-e-cuidar.png';
+      const ogImagePath = '/images/og-evoluir-e-cuidar.png';
+      const ogImageUrl = origin ? `${origin}${ogImagePath}` : ogImagePath;
       const canonicalUrl = origin ? `${origin}/` : '/';
 
       return html

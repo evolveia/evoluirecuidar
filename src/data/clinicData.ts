@@ -30,8 +30,7 @@ export const CLINIC_INFO = {
   logoSrc: '/images/logo-evoluir-e-cuidar.png',
   emblemSrc: '/icon-512.png',
   faviconSrc: '/images/favicon-evoluir-e-cuidar.png',
-  ogImageSrc:
-    'https://raw.githubusercontent.com/evolveia/evoluirecuidar/refs/heads/main/public/images/og-evoluir-e-cuidar.png',
+  ogImageSrc: '/images/og-evoluir-e-cuidar.png',
   physioSceneSrc: heroPhysioImg,
   teaSceneSrc: teaNeuroImg,
   pediatricsSceneSrc: pediatriaFamiliaImg,

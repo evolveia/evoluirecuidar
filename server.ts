@@ -334,6 +334,13 @@ async function createApp() {
     }
   });
 
+  app.use('/images', (_req: Request, res: Response, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    next();
+  });
+
   if (IS_PRODUCTION) {
     const distDir = path.resolve(__dirname, 'dist');
     const distIndexHtml = await fs.readFile(path.join(distDir, 'index.html'), 'utf-8');
@@ -344,7 +351,7 @@ async function createApp() {
         (Array.isArray(forwardedHost) ? forwardedHost[0] : forwardedHost) ||
         req.headers.host;
       let html = distIndexHtml;
-      if (hostHeader) {
+      if (hostHeader && !process.env.VITE_SITE_URL?.trim()) {
         const forwardedProto = req.headers['x-forwarded-proto'];
         const proto =
           (Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto)
@@ -352,8 +359,22 @@ async function createApp() {
             ?.trim() || (hostHeader.startsWith('localhost') ? 'http' : 'https');
         const origin = `${proto}://${hostHeader}`;
         html = html
-          .replaceAll('content="/"', `content="${origin}/"`)
-          .replaceAll('href="/"', `href="${origin}/"`);
+          .replace(
+            /(content|href)=["'](?:https?:\/\/[^"']*)?\/images\/og-evoluir-e-cuidar\.png["']/g,
+            `$1="${origin}/images/og-evoluir-e-cuidar.png"`
+          )
+          .replace(
+            /"image":\s*"(?:https?:\/\/[^"]*)?\/images\/og-evoluir-e-cuidar\.png"/g,
+            `"image": "${origin}/images/og-evoluir-e-cuidar.png"`
+          )
+          .replace(
+            /(<meta\s+property="og:url"\s+content=")([^"]+)(")/g,
+            `$1${origin}/$3`
+          )
+          .replace(
+            /(<link\s+rel="canonical"\s+href=")([^"]+)(")/g,
+            `$1${origin}/$3`
+          );
       }
       res.type('html').send(html);
     });
